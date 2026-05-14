@@ -28,6 +28,18 @@ The `TA-Lib` Python package needs the [TA-Lib C library](https://github.com/TA-L
 
 Top-level `data/raw/*.csv` is gitignored; stock files under `data/raw/stocks/` can be committed. **`__MACOSX`** and `._*` files from macOS zip extraction were removed—do not re-add them.
 
+## Final report (PDF)
+
+The assignment-style write-up (executive summary, methodology, figures, strategy, limitations) is generated to:
+
+`reports/Nova_Financial_Solutions_Final_Report.pdf`
+
+```bash
+python scripts/generate_final_report_pdf.py
+```
+
+Optional: `set REPORT_NEWS_NROWS=50000` (Windows) or `export REPORT_NEWS_NROWS=50000` to cap rows read from the analyst ratings file for a quicker rebuild.
+
 ## Notebooks
 
 | Notebook | Purpose |

@@ -14,7 +14,7 @@ build/
 
 # Jupyter
 .ipynb_checkpoints/
-build/
+reports/_build/
 
 # Data (place raw CSVs locally; do not commit large files)
 data/raw/*.csv
