@@ -16,9 +16,17 @@ pip install -r requirements.txt
 
 The `TA-Lib` Python package needs the [TA-Lib C library](https://github.com/TA-Lib/ta-lib-python#windows) (or a matching binary wheel) before `pip install TA-Lib` succeeds. On Linux/macOS, install the system `ta-lib` development headers, then pip. **CI** (Ubuntu) compiles the C library from source in `.github/workflows/unittests.yml`.
 
-Place your datasets under `data/raw/` (e.g. news CSV with headline and date columns; OHLCV stock CSV). Filenames are ignored by git by default—use `tests/fixtures/` for small sample files used in CI.
-
 **GitHub:** initialize the remote from this folder so `.github/workflows/` is at the **repository root** (not nested one level deeper), or Actions will not run.
+
+## Data layout
+
+| Path | Use |
+|------|-----|
+| `data/raw/newsData/raw_analyst_ratings.csv` | News / headlines (large file; gitignored—keep locally) |
+| `data/raw/stocks/*.csv` | yfinance OHLCV exports (AAPL, AMZN, GOOG, META, NVDA) |
+| `tests/fixtures/*.csv` | Small samples for CI and offline notebook smoke tests |
+
+Top-level `data/raw/*.csv` is gitignored; stock files under `data/raw/stocks/` can be committed. **`__MACOSX`** and `._*` files from macOS zip extraction were removed—do not re-add them.
 
 ## Notebooks
 

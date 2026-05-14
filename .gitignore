@@ -18,6 +18,13 @@ build/
 # Data (place raw CSVs locally; do not commit large files)
 data/raw/*.csv
 data/raw/*.xlsx
+# Large news dump (keep locally)
+data/raw/newsData/*.csv
+
+# macOS / zip extraction junk
+**/__MACOSX/
+**/._*
+**/.DS_Store
 
 # IDE / OS
 .idea/
