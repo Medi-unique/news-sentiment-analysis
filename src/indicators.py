@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import pandas as pd
-import talib
 
 
 def add_talib_indicators(df: pd.DataFrame) -> pd.DataFrame:
     """
     Append SMA, EMA, RSI, and MACD columns to an OHLCV frame with a ``Close`` column.
     """
+    import talib
+
     close = df["Close"].astype(float).values
     out = df.copy()
     out["SMA_20"] = talib.SMA(close, timeperiod=20)

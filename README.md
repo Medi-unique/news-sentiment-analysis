@@ -1,6 +1,6 @@
 # News Sentiment Analysis
 
-Professional scaffold for **Task 1** (financial news EDA) and **Task 2** (technical indicators with TA-Lib and PyNance).
+Professional scaffold for **Tasks 1–3**: EDA, technical indicators, and sentiment–return correlation.
 
 ## Setup
 
@@ -34,12 +34,17 @@ Top-level `data/raw/*.csv` is gitignored; stock files under `data/raw/stocks/` c
 |----------|---------|
 | `notebooks/task1_eda.ipynb` | Descriptive stats, time series, TF-IDF/LDA, publisher analysis |
 | `notebooks/task2_indicators.ipynb` | Data prep, SMA/EMA/RSI/MACD, PyNance metrics, charts |
+| `notebooks/task3_sentiment_correlation.ipynb` | Trading-day alignment, VADER sentiment, returns, correlation & plots |
+
+Optional: set `EDA_MAX_ROWS` when executing Task 1 on huge CSVs; for Task 3 use `TASK3_USE_FIXTURE=1` or `TASK3_MAX_ROWS` (see notebook intro).
 
 ## Branches (course workflow)
 
-1. `task-1` — EDA and initial CI
-2. Merge to `main` via PR
-3. `task-2` — indicators notebook
+1. `task-1` — EDA and initial CI  
+2. Merge to `main` via PR  
+3. `task-2` — indicators notebook  
+4. Merge to `main` via PR  
+5. `task-3` — sentiment vs returns correlation
 
 ## CI
 

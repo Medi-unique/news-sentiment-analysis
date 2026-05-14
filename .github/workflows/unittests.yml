@@ -2,7 +2,7 @@ name: Unit tests
 
 on:
   push:
-    branches: [main, master, task-1, task-2]
+    branches: [main, master, task-1, task-2, task-3]
   pull_request:
     branches: [main, master]
 

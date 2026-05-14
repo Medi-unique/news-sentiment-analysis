@@ -29,12 +29,15 @@ def _normalize_columns(df: pd.DataFrame, mapping: dict[str, Iterable[str]]) -> p
     return df.rename(columns=renames)
 
 
-def load_news_csv(path: str | Path) -> pd.DataFrame:
-    """Load a news CSV and normalize headline/date/publisher column names."""
+def load_news_csv(path: str | Path, nrows: int | None = None) -> pd.DataFrame:
+    """Load a news CSV and normalize headline/date/publisher column names.
+
+    ``nrows`` is passed to ``pandas.read_csv`` for faster smoke tests or partial loads.
+    """
     p = Path(path)
     if not p.is_file():
         raise FileNotFoundError(f"News CSV not found: {p}")
-    df = pd.read_csv(p)
+    df = pd.read_csv(p, nrows=nrows)
     df = _normalize_columns(df, FLEX_NEWS_ALIASES)
     missing = [c for c in ("headline", "date") if c not in df.columns]
     if missing:

@@ -16,6 +16,11 @@ def test_load_news_fixture():
     assert "publisher" in df.columns
 
 
+def test_load_news_nrows():
+    df = load_news_csv(FIXTURES / "sample_news.csv", nrows=2)
+    assert len(df) == 2
+
+
 def test_load_ohlcv_fixture():
     df = load_ohlcv_csv(FIXTURES / "sample_stock.csv")
     assert set(["Open", "High", "Low", "Close", "Volume"]).issubset(df.columns)
